@@ -1,0 +1,152 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "profile",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "inspect",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "repair",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "reconcile",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "publish",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "rows": [
+        {
+          "id": "1",
+          "amount": 20,
+          "region": " east "
+        },
+        {
+          "id": "2",
+          "amount": -9,
+          "region": "West"
+        },
+        {
+          "id": "1",
+          "amount": 20,
+          "region": " east "
+        },
+        {
+          "id": "3",
+          "amount": 50,
+          "region": ""
+        }
+      ]
+    },
+    "profile": {
+      "rows": 4,
+      "distinct_keys": 3
+    },
+    "inspect": [
+      {
+        "row": 0,
+        "flags": []
+      },
+      {
+        "row": 1,
+        "flags": [
+          "invalid_amount"
+        ]
+      },
+      {
+        "row": 2,
+        "flags": [
+          "exact_duplicate"
+        ]
+      },
+      {
+        "row": 3,
+        "flags": [
+          "missing_region"
+        ]
+      }
+    ],
+    "repair": {
+      "clean": [
+        {
+          "id": "1",
+          "amount": 20,
+          "region": "East"
+        }
+      ],
+      "quarantine": [
+        {
+          "row": 1,
+          "flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "row": 2,
+          "flags": [
+            "exact_duplicate"
+          ]
+        },
+        {
+          "row": 3,
+          "flags": [
+            "missing_region"
+          ]
+        }
+      ]
+    },
+    "reconcile": {
+      "balanced": true,
+      "clean_rows": 1,
+      "quarantined": 3
+    },
+    "publish": {
+      "dry_run": true,
+      "approval_required": true,
+      "reconciled": true,
+      "candidate": {
+        "clean": [
+          {
+            "id": "1",
+            "amount": 20,
+            "region": "East"
+          }
+        ],
+        "quarantine": [
+          {
+            "row": 1,
+            "flags": [
+              "invalid_amount"
+            ]
+          },
+          {
+            "row": 2,
+            "flags": [
+              "exact_duplicate"
+            ]
+          },
+          {
+            "row": 3,
+            "flags": [
+              "missing_region"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

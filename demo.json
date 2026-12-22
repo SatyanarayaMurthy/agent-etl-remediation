@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "id": "1",
+      "amount": 20,
+      "region": " east "
+    },
+    {
+      "id": "2",
+      "amount": -9,
+      "region": "West"
+    },
+    {
+      "id": "1",
+      "amount": 20,
+      "region": " east "
+    },
+    {
+      "id": "3",
+      "amount": 50,
+      "region": ""
+    }
+  ]
+}
